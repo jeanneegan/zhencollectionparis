@@ -65,19 +65,16 @@ function DedicationSection({ locale }: { locale: Locale }) {
       </h2>
       <div className="mx-auto mt-10 max-w-xl space-y-8 text-center md:mt-12 md:space-y-10">
         {locale === "en" ? <div lang="en">
-          <h3 className="text-[10px] tracking-[0.2em] text-stone-500">ENGLISH</h3>
           <p className="mt-3 text-[15px] leading-8 text-stone-800">
             In devotion to the Divine Mother, known by many names across civilizations, and whose compassion transcends all borders.
           </p>
         </div> : null}
         {locale === "fr" ? <div lang="fr">
-          <h3 className="text-[10px] tracking-[0.2em] text-stone-500">FRANÇAIS</h3>
           <p className="mt-3 text-[15px] leading-8 text-stone-800">
             En dévotion à la Mère Divine, connue sous de nombreux noms à travers les civilisations, et dont la compassion transcende toutes les frontières.
           </p>
         </div> : null}
         {locale === "zh" ? <div lang="zh" className={serif.className}>
-          <h3 className="text-[10px] tracking-[0.2em] text-stone-500">中文</h3>
           <p className="mt-3 text-[15px] leading-8 text-stone-800">
             谨以此事业，奉献给神圣的母亲。
           </p>
