@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { Locale } from "@/app/artists/[slug]/data";
+import { ARTIST_SITE_CRITICAL_CSS } from "@/app/artist-site/artist-site-critical.css";
 import { artistSiteNameFontClass } from "@/app/artist-site/artist-site-fonts";
 import { ArtistSiteFooter } from "@/app/artist-site/artist-site-footer";
 
@@ -66,8 +67,10 @@ export function ArtistSiteShell({
   const nameFont = artistSiteNameFontClass(locale);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ef] text-neutral-900">
-      <div className="fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-[#ddd9d2] px-5 py-4 md:hidden">
+    <div className="as-shell min-h-screen bg-[#f6f4ef] text-neutral-900">
+      <style dangerouslySetInnerHTML={{ __html: ARTIST_SITE_CRITICAL_CSS }} />
+
+      <div className="as-mobile-bar fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-[#ddd9d2] px-5 py-4 md:hidden">
         <Link
           href={homeHref}
           className={`${nameFont} text-lg ${locale === "zh" ? "tracking-normal" : "tracking-tight"}`}
@@ -88,14 +91,14 @@ export function ArtistSiteShell({
         <button
           type="button"
           aria-label={closeLabel}
-          className="fixed inset-0 z-40 bg-neutral-900/25 md:hidden"
+          className="as-backdrop fixed inset-0 z-40 bg-neutral-900/25 md:hidden"
           onClick={() => setMenuOpen(false)}
         />
       ) : null}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(100vw,17.5rem)] flex-col bg-[#ddd9d2] px-6 py-8 transition-transform duration-300 ease-out md:translate-x-0 ${
-          menuOpen ? "translate-x-0" : "-translate-x-full"
+        className={`as-aside fixed inset-y-0 left-0 z-50 flex w-[min(100vw,17.5rem)] flex-col bg-[#ddd9d2] px-6 py-8 transition-transform duration-300 ease-out md:translate-x-0 ${
+          menuOpen ? "is-open translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex items-start justify-between gap-4">
@@ -110,7 +113,7 @@ export function ArtistSiteShell({
           </Link>
           <button
             type="button"
-            className="text-[11px] uppercase tracking-[0.2em] text-neutral-600 md:hidden"
+            className="as-close text-[11px] uppercase tracking-[0.2em] text-neutral-600 md:hidden"
             onClick={() => setMenuOpen(false)}
           >
             {closeLabel}
@@ -153,7 +156,7 @@ export function ArtistSiteShell({
           </ul>
         </nav>
 
-        <div className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-8 text-[11px] tracking-wide text-neutral-600">
+        <div className="as-locales mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-8 text-[11px] tracking-wide text-neutral-600">
           {locales.map(({ key, label }) => (
             <button
               key={key}
@@ -161,7 +164,7 @@ export function ArtistSiteShell({
               onClick={() => onLocaleChange(key)}
               className={
                 locale === key
-                  ? "text-neutral-900 underline underline-offset-4"
+                  ? "is-active text-neutral-900 underline underline-offset-4"
                   : "hover:text-neutral-900"
               }
             >
@@ -171,7 +174,7 @@ export function ArtistSiteShell({
         </div>
       </aside>
 
-      <div className="flex min-h-screen flex-col md:pl-[17.5rem]">
+      <div className="as-main-wrap flex min-h-screen flex-col md:pl-[17.5rem]">
         <main className="flex-1 pt-[3.25rem] md:pt-0">{children}</main>
         <ArtistSiteFooter locale={locale} />
       </div>
