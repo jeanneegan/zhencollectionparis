@@ -200,30 +200,4 @@ export const aboutSections: AboutSection[] = [
       },
     ],
   },
-  {
-    id: "association",
-    title: { en: "Association", fr: "Association", zh: "Association" },
-    subtitle: {
-      en: "Status, governance and legal information",
-      fr: "Statut, gouvernance et informations légales",
-      zh: "章程、治理与法律信息",
-    },
-    paragraphs: {
-      zh: [
-        "巴黎臻藏（Zhen Collection Paris）是成立于巴黎的国际文化艺术协会，致力于推动巴黎与中国当代艺术生态之间的长期、专业、双向交流。",
-      ],
-      fr: [
-        "Zhen Collection Paris (巴黎臻藏) est une association culturelle et artistique internationale fondée à Paris, dédiée à des échanges durables entre les écosystèmes artistiques parisiens et chinois.",
-      ],
-      en: [
-        "Zhen Collection Paris (巴黎臻藏) is an international cultural and arts association founded in Paris, dedicated to long-term exchange between the contemporary art ecosystems of Paris and China.",
-      ],
-    },
-    pageHref: "/association",
-    pageLabel: {
-      zh: "为什么是巴黎臻藏？",
-      fr: "Pourquoi Zhen Collection Paris ?",
-      en: "Why Zhen Collection Paris?",
-    },
-  },
 ];
