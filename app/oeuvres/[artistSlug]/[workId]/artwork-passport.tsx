@@ -20,6 +20,7 @@ import {
   type ArtworkPassport,
 } from "@/app/lib/artwork-passport";
 import { useLocale } from "@/app/lib/use-locale";
+import { EditionCollectionExperience } from "@/app/edition/[id]/[copy]/edition-collection-experience";
 
 const labels: Record<
   Locale,
@@ -223,10 +224,12 @@ export function ArtworkPassportView({
   passport,
   returnTo,
   member,
+  editionOneCollection = false,
 }: {
   passport: ArtworkPassport;
   returnTo?: string;
   member?: MockMember;
+  editionOneCollection?: boolean;
 }) {
   const [locale, setLocale] = useLocale();
   const l = labels[locale];
@@ -235,6 +238,38 @@ export function ArtworkPassportView({
   const showWorkImage = shouldShowPublicArtworkImage(
     passport.artistSlug,
     passport.workId,
+  );
+  const salesAction = passport.salesLink ? (
+    <div className={`${pageWrap} border-t border-stone-200 px-6 py-10 md:px-10 md:py-12`}>
+      {passport.salesLink.startsWith("/") ? (
+        <Link
+          href={passport.salesLink}
+          className="inline-flex items-center gap-2 rounded-full border border-stone-900 px-6 py-2.5 text-[11px] font-medium tracking-[0.1em] text-stone-900 transition-colors hover:bg-stone-900 hover:text-white"
+        >
+          {passport.salesLinkLabel ? t(passport.salesLinkLabel, locale) : l.salesLink}
+          <span aria-hidden>→</span>
+        </Link>
+      ) : (
+        <a
+          href={passport.salesLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-stone-900 px-6 py-2.5 text-[11px] font-medium tracking-[0.1em] text-stone-900 transition-colors hover:bg-stone-900 hover:text-white"
+        >
+          {passport.salesLinkLabel ? t(passport.salesLinkLabel, locale) : l.salesLink}
+          <span aria-hidden>→</span>
+        </a>
+      )}
+    </div>
+  ) : null;
+  const collectorParticipation = (
+    <div className={`${pageWrap} border-t border-stone-200 px-6 py-12 md:px-10 md:py-14`}>
+      <SectionTitle>{l.collectorEvaluation}</SectionTitle>
+      <p className={`mt-4 max-w-3xl ${passportType.body}`}>
+        {l.collectorEvaluationIntro}
+      </p>
+      <CollectorEvaluationForm locale={locale} />
+    </div>
   );
 
   const passportContent = (
@@ -341,45 +376,8 @@ export function ArtworkPassportView({
           </div>
         </div>
 
-        {passport.salesLink ? (
-          <div
-            className={`${pageWrap} border-t border-stone-200 px-6 py-10 md:px-10 md:py-12`}
-          >
-            {passport.salesLink.startsWith("/") ? (
-              <Link
-                href={passport.salesLink}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-900 px-6 py-2.5 text-[11px] font-medium tracking-[0.1em] text-stone-900 transition-colors hover:bg-stone-900 hover:text-white"
-              >
-                {passport.salesLinkLabel
-                  ? t(passport.salesLinkLabel, locale)
-                  : l.salesLink}
-                <span aria-hidden>→</span>
-              </Link>
-            ) : (
-              <a
-                href={passport.salesLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-stone-900 px-6 py-2.5 text-[11px] font-medium tracking-[0.1em] text-stone-900 transition-colors hover:bg-stone-900 hover:text-white"
-              >
-                {passport.salesLinkLabel
-                  ? t(passport.salesLinkLabel, locale)
-                  : l.salesLink}
-                <span aria-hidden>→</span>
-              </a>
-            )}
-          </div>
-        ) : null}
-
-        <div
-          className={`${pageWrap} border-t border-stone-200 px-6 py-12 md:px-10 md:py-14`}
-        >
-          <SectionTitle>{l.collectorEvaluation}</SectionTitle>
-          <p className={`mt-4 max-w-3xl ${passportType.body}`}>
-            {l.collectorEvaluationIntro}
-          </p>
-          <CollectorEvaluationForm locale={locale} />
-        </div>
+        {!editionOneCollection ? salesAction : null}
+        {!editionOneCollection ? collectorParticipation : null}
       </section>
 
       <section
@@ -506,6 +504,18 @@ export function ArtworkPassportView({
           </Link>
         </div>
       </section>
+
+      {editionOneCollection && passport.editionCopy ? (
+        <>
+          <EditionCollectionExperience
+            locale={locale}
+            editionTotal={passport.editionCopy.total}
+            previewMode={process.env.NODE_ENV !== "production"}
+          />
+          {salesAction}
+          {collectorParticipation}
+        </>
+      ) : null}
     </>
   );
 

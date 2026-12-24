@@ -65,6 +65,7 @@ export default async function EditionCopyPassportPage({ params }: PageProps) {
       passport={passport}
       returnTo={`/edition/${id}`}
       member={member ?? undefined}
+      editionOneCollection={id === "1" && copyNumber === 1}
     />
   );
 }
