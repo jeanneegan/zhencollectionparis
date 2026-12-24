@@ -32,16 +32,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return createPageMetadata({ title: "Édition · Zhen Collection Paris" });
   }
 
+  const editionOneCollection = id === "1" && copyNumber === 1;
+  const editionTotal = editionOneCollection ? "365+1" : passport.editionCopy?.total;
+  const passportNote = editionOneCollection
+    ? "Ce passeport correspond à l'exemplaire n° 1 sur 366 de l'Édition 1 — archive de cette pièce du tirage et de sa lecture professionnelle."
+    : t(passport.passportNote, "fr");
   const shareImage = passport.image
     ? shareImageFromPath(
         passport.image,
-        `${t(passport.title, "fr")} · ${copyNumber}/${passport.editionCopy?.total ?? ""}`,
+        `${t(passport.title, "fr")} · ${copyNumber}/${editionTotal ?? ""}`,
       )
     : undefined;
 
   return createPageMetadata({
-    title: `${t(passport.title, "fr")} · ${copyNumber}/${passport.editionCopy?.total ?? ""} · Zhen Collection Paris`,
-    description: t(passport.passportNote, "fr"),
+    title: `${t(passport.title, "fr")} · ${copyNumber}/${editionTotal ?? ""} · Zhen Collection Paris`,
+    description: passportNote,
     ...(shareImage ? { images: [shareImage] } : {}),
   });
 }

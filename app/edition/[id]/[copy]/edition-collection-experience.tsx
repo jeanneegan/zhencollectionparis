@@ -11,12 +11,10 @@ type City = {
 };
 
 const demoCities: City[] = [
-  { id: "paris", names: { zh: "巴黎", fr: "Paris", en: "Paris" }, coordinates: [2.3522, 48.8566], copies: [1, 32, 45, 85, 125, 350] },
-  { id: "beijing", names: { zh: "北京", fr: "Pékin", en: "Beijing" }, coordinates: [116.4074, 39.9042], copies: [6, 56, 109] },
-  { id: "new-york", names: { zh: "纽约", fr: "New York", en: "New York" }, coordinates: [-74.006, 40.7128], copies: [18, 156] },
-  { id: "shenzhen", names: { zh: "深圳", fr: "Shenzhen", en: "Shenzhen" }, coordinates: [114.0579, 22.5431], copies: [67, 180, 290] },
-  { id: "milan", names: { zh: "米兰", fr: "Milan", en: "Milan" }, coordinates: [9.19, 45.4642], copies: [23, 95, 215] },
-  { id: "hong-kong", names: { zh: "香港", fr: "Hong Kong", en: "Hong Kong" }, coordinates: [114.1694, 22.3193], copies: [12] },
+  { id: "paris", names: { zh: "巴黎", fr: "Paris", en: "Paris" }, coordinates: [2.3522, 48.8566], copies: [1, 32, 45] },
+  { id: "beijing", names: { zh: "北京", fr: "Pékin", en: "Beijing" }, coordinates: [116.4074, 39.9042], copies: [6] },
+  { id: "new-york", names: { zh: "纽约", fr: "New York", en: "New York" }, coordinates: [-74.006, 40.7128], copies: [18] },
+  { id: "shenzhen", names: { zh: "深圳", fr: "Shenzhen", en: "Shenzhen" }, coordinates: [114.0579, 22.5431], copies: [56] },
 ];
 
 type Projection = {
@@ -95,7 +93,7 @@ const copyLabels: Record<Locale, {
   collected: string;
   notCollected: string;
   calendar: string;
-  calendarIntro: (count: number) => string;
+  calendarIntro: () => string;
   edition: string;
   date: string;
   city: string;
@@ -121,7 +119,7 @@ const copyLabels: Record<Locale, {
     collected: "示例收藏",
     notCollected: "尚无公开收藏",
     calendar: "收藏日历",
-    calendarIntro: (count) => `正式版次为 ${count} 份 · 此处为闰年日历设计预览`,
+    calendarIntro: () => "366 个版次位置 · 闰年日历示例预览",
     edition: "版次编号",
     date: "对应日期",
     city: "公开城市",
@@ -147,7 +145,7 @@ const copyLabels: Record<Locale, {
     collected: "Collections indicatives",
     notCollected: "Aucune collection publique",
     calendar: "Calendrier de collection",
-    calendarIntro: (count) => `Tirage réel de ${count} exemplaires · Aperçu du calendrier bissextile`,
+    calendarIntro: () => "366 numéros d’édition · Aperçu du calendrier bissextile",
     edition: "Numéro d’exemplaire",
     date: "Date correspondante",
     city: "Ville publiée",
@@ -173,7 +171,7 @@ const copyLabels: Record<Locale, {
     collected: "Illustrative collections",
     notCollected: "No public collection records",
     calendar: "collection calendar",
-    calendarIntro: (count) => `The actual edition has ${count} copies · Preview of a leap-year calendar`,
+    calendarIntro: () => "366 edition positions · Illustrative leap-year calendar preview",
     edition: "Edition number",
     date: "Calendar date",
     city: "Public city",
@@ -532,7 +530,7 @@ export function EditionCollectionExperience({
                 <><CalendarDaysTotal /> {labels.calendar}</>
               )}
             </h2>
-            <p className="mt-2 text-sm text-stone-500">{labels.calendarIntro(editionTotal)}</p>
+            <p className="mt-2 text-sm text-stone-500">{labels.calendarIntro()}</p>
           </div>
           <div className="flex items-center gap-4 text-xs text-stone-500">
             <span className="inline-flex items-center gap-2"><i className="h-2 w-2 bg-[#ab8150]" />{labels.collected}</span>

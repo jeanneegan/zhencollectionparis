@@ -159,6 +159,14 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className={passportType.sectionTitle}>{children}</h2>;
 }
 
+function EditionTotal365PlusOne() {
+  return (
+    <span className="whitespace-nowrap">
+      365<sup className="ml-px text-[0.58em] font-normal leading-none">+1</sup>
+    </span>
+  );
+}
+
 function ArtworkImage({
   passport,
   locale,
@@ -233,6 +241,33 @@ export function ArtworkPassportView({
 }) {
   const [locale, setLocale] = useLocale();
   const l = labels[locale];
+  const editionTotal = editionOneCollection
+    ? 366
+    : passport.editionCopy?.total;
+  const passportNote = editionOneCollection
+    ? {
+        zh: "本作品护照对应巴黎臻藏出版计划 Édition 1 之第 1 号（共 366 版），归档该版次实例及其专业阅读记录。",
+        fr: "Ce passeport correspond à l'exemplaire n° 1 sur 366 de l'Édition 1 — archive de cette pièce du tirage et de sa lecture professionnelle.",
+        en: "This passport corresponds to exemplar no. 1 of 366 in Edition 1—archiving this edition instance and its professional reading.",
+      }
+    : passport.passportNote;
+  const status = editionOneCollection
+    ? {
+        zh: "巴黎臻藏出版 · 第 1/366 号",
+        fr: "Édition ZCP · exemplaire 1/366",
+        en: "ZCP edition · exemplar 1/366",
+      }
+    : passport.status;
+  const provenance = editionOneCollection && passport.provenance.length > 0
+    ? [
+        {
+          zh: "2026 · 巴黎臻藏出版计划 · Édition 1 · 第 1/366 号",
+          fr: "2026 · Collection éditoriale ZCP · Édition 1 · exemplaire 1/366",
+          en: "2026 · ZCP editions programme · Edition 1 · exemplar 1/366",
+        },
+        ...passport.provenance.slice(1),
+      ]
+    : passport.provenance;
   const pageWrap = member ? "w-full" : "mx-auto max-w-7xl";
   const description = passport.description ? t(passport.description, locale) : "";
   const showWorkImage = shouldShowPublicArtworkImage(
@@ -340,7 +375,7 @@ export function ArtworkPassportView({
                 <div>
                   <dt className={passportType.meta}>{l.editionCopy}</dt>
                   <dd className={`mt-1 ${passportType.heroValue}`}>
-                    {passport.editionCopy.number} / {passport.editionCopy.total}
+                    {passport.editionCopy.number} / {editionOneCollection ? <EditionTotal365PlusOne /> : editionTotal}
                   </dd>
                 </div>
               ) : null}
@@ -369,7 +404,7 @@ export function ArtworkPassportView({
               <div className="col-span-2">
                 <dt className={passportType.meta}>{l.status}</dt>
                 <dd className={`mt-1 ${passportType.heroValue}`}>
-                  {t(passport.status, locale)}
+                  {t(status, locale)}
                 </dd>
               </div>
             </dl>
@@ -409,7 +444,7 @@ export function ArtworkPassportView({
         <div>
           <SectionTitle>{l.passportNote}</SectionTitle>
           <p className={`mt-6 max-w-3xl ${passportType.body}`}>
-            {t(passport.passportNote, locale)}
+            {t(passportNote, locale)}
           </p>
         </div>
 
@@ -420,11 +455,11 @@ export function ArtworkPassportView({
           </p>
         </div>
 
-        {passport.provenance.length > 0 ? (
+        {provenance.length > 0 ? (
           <div>
             <SectionTitle>{l.provenance}</SectionTitle>
             <ul className="mt-6 space-y-3">
-              {passport.provenance.map((entry) => (
+              {provenance.map((entry) => (
                 <li key={t(entry, "fr")} className={passportType.body}>
                   {t(entry, locale)}
                 </li>
@@ -492,7 +527,7 @@ export function ArtworkPassportView({
             ))}
           </ol>
         ) : (
-          <p className={`mt-8 ${passportType.body}`}>{t(passport.passportNote, locale)}</p>
+          <p className={`mt-8 ${passportType.body}`}>{t(passportNote, locale)}</p>
         )}
 
         <div className="mt-10">
@@ -509,8 +544,8 @@ export function ArtworkPassportView({
         <>
           <EditionCollectionExperience
             locale={locale}
-            editionTotal={passport.editionCopy.total}
-            previewMode={process.env.NODE_ENV !== "production"}
+            editionTotal={editionTotal ?? passport.editionCopy.total}
+            previewMode
           />
           {salesAction}
           {collectorParticipation}
